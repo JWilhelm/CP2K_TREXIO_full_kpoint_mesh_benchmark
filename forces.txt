@@ -1,0 +1,19 @@
+H2 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 4
+broy 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2 not
+broy_1g 0 ['Reused SCF MO'] forces same as without export: 2 not
+broy_sym 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2 not
+broy_sym_1g 0 ['Reused SCF MO'] forces same as without export: 2 not
+dav 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2
+dav_1g 0 ['Reused SCF MO'] forces same as without export: 2
+dav_sym 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2
+dav_sym_1g 0 ['Reused SCF MO'] forces same as without export: 2
+diis 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2 not
+diis_1g 0 ['Reused SCF MO'] forces same as without export: 2 not
+diis_conv 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2
+diis_conv_1g 0 ['Reused SCF MO'] forces same as without export: 2
+diis_conv_sym 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2
+diis_conv_sym_1g 0 ['Reused SCF MO'] forces same as without export: 2
+diis_sym 0 ['Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups', 'Diagonalizing'] forces same as without export: 2 not
+diis_sym_1g 0 ['Reused SCF MO'] forces same as without export: 2 not
+ot_sym 0 ['Could not reuse SCF MOs: OT orbitals are not eigenstates of the Kohn-Sham matrix', 'Diagonalizing'] forces same as without export: 2 not
+ot_sym_1g 0 ['Could not reuse SCF MOs: OT orbitals are not eigenstates of the Kohn-Sham matrix', 'Diagonalizing'] forces same as without export: 2 not

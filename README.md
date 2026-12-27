@@ -1,9 +1,10 @@
 # TREXIO export of all k-points of a mesh in CP2K: test of a bug fix
 
-Inputs, outputs and scripts for a CP2K pull request that corrects two errors of `&PRINT &TREXIO FULL_KPOINT_GRID T`:
+Inputs, outputs and scripts for a CP2K pull request that corrects three errors of `&PRINT &TREXIO FULL_KPOINT_GRID T`:
 
 1. Half of the k-points of a Monkhorst-Pack mesh are missing in the file with the default settings of `&KPOINTS`, and with `SYMMETRY T` together with `FULL_GRID T`.
 2. The occupation numbers in the file are integers instead of the values with smearing when CP2K calculates the orbitals of the full mesh again.
+3. The export overwrites the SCF orbitals, which changes the forces calculated afterwards with OT or DIIS if the SCF is not tightly converged (current CP2K master: with `SYMMETRY T`).
 
 ![figure](trexio_full_kpoint_grid.png)
 
@@ -15,7 +16,9 @@ Inputs, outputs and scripts for a CP2K pull request that corrects two errors of 
 - `cases/unchanged.txt`: cases where the export must stay the same, before against after.
 - `methods`: further methods with the fix, each with `FULL_GRID T` (`*_full_grid`), default settings (`*_default`) and `PARALLEL_GROUP_SIZE 0` (`*_one_group`): GAPW (diamond), RI-RS Hartree-Fock (silicon), DFT+U (NiO), orbital transformation (aluminium, UKS and ROKS), UPF pseudopotentials (H₂; norm-conserving and ultrasoft). `methods.txt`: comparison with `*_full_grid`. The 4.3 for UKS with orbital transformation is mixing between nearly degenerate empty bands.
 - `methods_without_stop`: ROKS, DFT+U with `LOWDIN` and `TENSORIAL`, and ultrasoft pseudopotentials with a first version of the fix that did not stop for them. The energies in these files are wrong by 1 to 17 eV (`methods_without_stop.txt`), which is why CP2K now stops with a message.
-- `cases/times`: ten runs of the MoS₂ export with each version, in turn on the same machine, four MPI ranks. `cases/regtest_times`: ten runs of the new regtest.
+- `forces`: diamond with a displaced atom, SCF with OT, DIIS, Broyden mixing or Davidson diagonalization (`*_sym`: `SYMMETRY T`; `*_1g`: all k-points in one group of MPI ranks, so that the SCF orbitals can be reused; `*_conv`: converged SCF), and the regtest `H2-2D-debug` with the export. `fix`: with the export; `fix_off`: without `FULL_KPOINT_GRID`; `master`: current CP2K master; `ref`: `FULL_GRID T`. `forces.txt`: the forces with and without the export are the same in all 19 cases.
+- `complete_mesh`: OT and real wavefunctions with `SYMMETRY T` where the SCF already has all k-points; the export diagonalizes again, because these orbitals cannot be written directly.
+- `cases/times`: ten runs of the MoS₂ export with each version, in turn on the same machine, four MPI ranks. Ten runs of the new regtest with two ranks and two threads: 2.35 2.29 2.28 2.29 2.28 2.33 2.29 2.28 2.35 2.26 s (in the regression test run: 2.45 s).
 - `cases/*.py`, `cases/*.sh`: scripts.
 
 ## Settings (all with `FULL_KPOINT_GRID T` unless stated)

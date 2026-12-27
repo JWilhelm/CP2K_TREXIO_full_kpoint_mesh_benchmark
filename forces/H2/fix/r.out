@@ -1,0 +1,1486 @@
+ DBCSR| CPU Multiplication driver                                           XSMM (U)
+ DBCSR| Multrec recursion limit                                              512 (U)
+ DBCSR| Multiplication stack size                                           1000 (D)
+ DBCSR| Maximum elements for images                                    UNLIMITED (U)
+ DBCSR| Multiplicative factor virtual images                                   1 (U)
+ DBCSR| Use multiplication densification                                       T (D)
+ DBCSR| Multiplication size stacks                                             3 (U)
+ DBCSR| Use memory pool for CPU allocation                                     F (U)
+ DBCSR| Number of 3D layers                                               SINGLE (U)
+ DBCSR| Use MPI memory allocation                                              F (U)
+ DBCSR| Use RMA algorithm                                                      F (U)
+ DBCSR| Use Communication thread                                               T (U)
+ DBCSR| Communication thread load                                             87 (D)
+ DBCSR| MPI: My process id                                                     0
+ DBCSR| MPI: Number of processes                                               2
+ DBCSR| OMP: Current number of threads                                         1
+ DBCSR| OMP: Max number of threads                                             1
+ DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
+
+
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-28 00:39:57.092
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login3
+ **    ****   ******    PROGRAM STARTED BY                              eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                292658
+  **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /30_cp2k_magnetic_scf/0405_trexio_ful
+                                           l_kpoint_mesh/cases/st3/H2/fix
+
+ CP2K| version string:                 CP2K version 2026.2 (Development Version)
+ CP2K| source code revision number:                                      19fea69
+ CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
+ CP2K|            nblas trexio libwignernj
+ CP2K| is freely available from                            https://www.cp2k.org/
+ CP2K| Program compiled at                                   2026-12-28 00:39:20
+ CP2K| Program compiled on                                                      
+ CP2K| Program compiled with                                  GCC version 14.3.0
+ CP2K| Program compiled for                                               x86_64
+ CP2K| Program compiled in                               /tmp/eprop2d1_build_fix
+ CP2K| Program executable     /scratch/hpc-prf-dyncrys/eprop2d1_Jan/30_cp2k_magn
+ CP2K|                        etic_scf/0405_trexio_full_kpoint_mesh/runtime_fix/
+ CP2K|                        cp2k.psmp
+ CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/30_cp2k_magn
+ CP2K|                        etic_scf/0405_trexio_full_kpoint_mesh/runtime_fix/
+ CP2K|                        data
+ CP2K| Input file name                                                     r.inp
+
+ GLOBAL| Force Environment number                                              1
+ GLOBAL| Basis set file name                                           BASIS_SET
+ GLOBAL| Potential file name                                      GTH_POTENTIALS
+ GLOBAL| MM Potential file name                                     MM_POTENTIAL
+ GLOBAL| Coordinate file name                                      __STD_INPUT__
+ GLOBAL| Method name                                                        CP2K
+ GLOBAL| Project name                                                      H2-2D
+ GLOBAL| Run type                                                          DEBUG
+ GLOBAL| FFT library                                                     DEFAULT
+ GLOBAL| Diagonalization library                                       ScaLAPACK
+ GLOBAL| Cholesky decomposition library                                ScaLAPACK
+ GLOBAL| DGEMM library                                                      BLAS
+ GLOBAL| Direct generalized diagonalization                            automatic
+ GLOBAL| Orthonormality check for eigenvectors                          DISABLED
+ GLOBAL| Matrix multiplication library                                 ScaLAPACK
+ GLOBAL| All-to-all communication in single precision                          F
+ GLOBAL| Grid backend                                                       AUTO
+ GLOBAL| Global print level                                                  LOW
+ GLOBAL| MPI I/O enabled                                                       T
+ GLOBAL| Total number of message passing processes                             2
+ GLOBAL| Number of distributed systems (nodes)                                 1
+ GLOBAL| Number of threads for this process                                    1
+ GLOBAL| This output is from process                                           0
+ GLOBAL| OpenMP stack size per thread (OMP_STACKSIZE)                    default
+ GLOBAL| CPU model name                          AMD EPYC 7763 64-Core Processor
+
+ MEMORY| system memory details [Kb]
+ MEMORY|                        rank 0           min           max       average
+ MEMORY| MemTotal            527664580     527664580     527664580     527664580
+ MEMORY| MemFree             430708352     430708352     430708352     430708352
+ MEMORY| Buffers                653128        653128        653128        653128
+ MEMORY| Cached               37060620      37060620      37060620      37060620
+ MEMORY| Slab                 12562672      12562672      12562672      12562672
+ MEMORY| SReclaimable          7084216       7084216       7084216       7084216
+ MEMORY| MemLikelyFree       468471472     468471472     468471472     468471472
+
+ GLOBAL| FFT backend in use                                                 FFTW
+ GLOBAL| FFTW guru interface                                                   T
+
+ GENERATE|  Preliminary Number of Bonds generated:                             0
+ GENERATE|  Achieved consistency in connectivity generation.
+
+ *******************************************************************************
+ *******************************************************************************
+ **                                                                           **
+ **     #####                         ##              ##                      **
+ **    ##   ##            ##          ##              ##                      **
+ **   ##     ##                       ##            ######                    **
+ **   ##     ##  ##   ##  ##   #####  ##  ##   ####   ##    #####    #####    **
+ **   ##     ##  ##   ##  ##  ##      ## ##   ##      ##   ##   ##  ##   ##   **
+ **   ##  ## ##  ##   ##  ##  ##      ####     ###    ##   ######   ######    **
+ **    ##  ###   ##   ##  ##  ##      ## ##      ##   ##   ##       ##        **
+ **     #######   #####   ##   #####  ##  ##  ####    ##    #####   ##        **
+ **           ##                                                    ##        **
+ **                                                                           **
+ **                                                ... make the atoms dance   **
+ **                                                                           **
+ **            Copyright (C) by CP2K developers group (2000-2026)             **
+ **                      J. Chem. Phys. 152, 194103 (2020)                    **
+ **                                                                           **
+ *******************************************************************************
+
+
+ TOTAL NUMBERS AND MAXIMUM NUMBERS
+
+  Total number of            - Atomic kinds:                                   1
+                             - Atoms:                                          2
+                             - Shell sets:                                     2
+                             - Shells:                                         2
+                             - Primitive Cartesian functions:                  8
+                             - Cartesian basis functions:                      2
+                             - Spherical basis functions:                      2
+
+  Maximum angular momentum of- Orbital basis functions:                        0
+                             - Local part of the GTH pseudopotential:          2
+
+  AUX_FIT ADMM-Basis: 
+  Total number of            - Shell sets:                                     4
+                             - Shells:                                         4
+                             - Primitive Cartesian functions:                  6
+                             - Cartesian basis functions:                      4
+                             - Spherical basis functions:                      4
+                               Maximum angular momentum                        0
+
+
+ SCF PARAMETERS         Density guess:                                    ATOMIC
+                        --------------------------------------------------------
+                        max_scf:                                              50
+                        max_scf_history:                                       0
+                        max_diis:                                              4
+                        --------------------------------------------------------
+                        eps_scf:                                        1.00E-06
+                        eps_scf_history:                                0.00E+00
+                        eps_diis:                                       1.00E-01
+                        eps_eigval:                                     1.00E-05
+                        --------------------------------------------------------
+                        level_shift [a.u.]:                             0.000000
+                        SCF update method:                                MIXING
+                        --------------------------------------------------------
+                        Mixing method:                           DIRECT_P_MIXING
+                        --------------------------------------------------------
+                        No outer SCF
+
+ Extrapolation method: initial_guess
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.8     0.91984004        -0.8203532221 -8.20E-01
+     2 P_Mix/Diag. 0.40E+00    0.0     0.91804484        -0.9059811353 -8.56E-02
+     3 P_Mix/Diag. 0.40E+00    0.0     0.66108181        -0.9651624231 -5.92E-02
+     4 P_Mix/Diag. 0.40E+00    0.0     0.37384171        -0.9924702849 -2.73E-02
+     5 P_Mix/Diag. 0.40E+00    0.0     0.13434088        -0.9981310084 -5.66E-03
+     6 P_Mix/Diag. 0.40E+00    0.0     0.16156918        -1.0001328108 -2.00E-03
+     7 P_Mix/Diag. 0.40E+00    0.0     0.18251426        -1.0043887667 -4.26E-03
+     8 P_Mix/Diag. 0.40E+00    0.0     0.15321145        -1.0090260122 -4.64E-03
+     9 P_Mix/Diag. 0.40E+00    0.0     0.09714500        -1.0119569387 -2.93E-03
+    10 DIIS/Diag.  0.37E-03    0.0     0.01124665        -1.0132510923 -1.29E-03
+    11 DIIS/Diag.  0.22E-03    0.0     0.02414964        -1.0151958112 -1.94E-03
+    12 DIIS/Diag.  0.42E-04    0.0     0.01892627        -1.0152305159 -3.47E-05
+    13 DIIS/Diag.  0.10E-03    0.0     0.01268240        -1.0152183801  1.21E-05
+    14 DIIS/Diag.  0.95E-06    0.0     0.00110955        -1.0152387450 -2.04E-05
+    15 DIIS/Diag.  0.57E-13    0.0     0.00000005        -1.0152389352 -1.90E-07
+
+  *** SCF run converged in    15 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002057       -0.0000002057
+  Core density on regular grids:                2.0000281891        0.0000281891
+  Total charge density on r-space grids:        0.0000279835
+  Total charge density g-space grids:           0.0000279835
+
+  Overlap energy of the core charge distribution:               0.00000000000795
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65848216765300
+  Hartree energy:                                               1.62099442182434
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47376760691660
+
+  Total energy:                                                -1.01523893517009
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015238935170097
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1  6.06911229E-02  2.44736163E-02 -1.32503005E-03   6.54532352E-02
+ FORCES|      2 -5.65559949E-02 -3.17812165E-02  1.29915785E-03   6.48869332E-02
+ FORCES| Sum     4.13512796E-03 -7.30760025E-03 -2.58721942E-05
+ FORCES| Total atomic force                                       8.39648582E-03
+
+ STRESS| Analytical stress tensor [bar]
+ STRESS|                        x                   y                   z
+ STRESS|      x       -1.01163087805E+05  -4.26544674799E+04   0.00000000000E+00
+ STRESS|      y       -4.26544674799E+04  -2.78543593350E+04   0.00000000000E+00
+ STRESS|      z        0.00000000000E+00   0.00000000000E+00   0.00000000000E+00
+ STRESS| 1/3 Trace                                            -4.30058157132E+04
+ STRESS| Determinant                                           0.00000000000E+00
+
+ STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues  -1.20748798369E+05  -8.26864877030E+03   0.00000000000E+00
+ STRESS|      x           0.908776138995     -0.417283991057      0.000000000000
+ STRESS|      y           0.417283991057      0.908776138995      0.000000000000
+ STRESS|      z           0.000000000000      0.000000000000      1.000000000000
+
+ **************************** NUMERICAL STRESS ********************************
+
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00004526        -1.0151307535 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00002854        -1.0151301581  5.95E-07
+     3 DIIS/Diag.  0.17E-14    0.0     0.00001713        -1.0151303827 -2.25E-07
+     4 DIIS/Diag.  0.89E-14    0.0     0.00000003        -1.0151307542 -3.72E-07
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002067       -0.0000002067
+  Core density on regular grids:                2.0000283106        0.0000283106
+  Total charge density on r-space grids:        0.0000281039
+  Total charge density g-space grids:           0.0000281039
+
+  Overlap energy of the core charge distribution:               0.00000000000769
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65839334730631
+  Hartree energy:                                               1.62106070896888
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47363689279168
+
+  Total energy:                                                -1.01513075424759
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015130754247588
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00013587        -1.0153466115 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00008568        -1.0153484042 -1.79E-06
+     3 DIIS/Diag.  0.16E-13    0.0     0.00005141        -1.0153477311  6.73E-07
+     4 DIIS/Diag.  0.81E-13    0.0     0.00000010        -1.0153466184  1.11E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002046       -0.0000002046
+  Core density on regular grids:                2.0000280705        0.0000280705
+  Total charge density on r-space grids:        0.0000278658
+  Total charge density g-space grids:           0.0000278658
+
+  Overlap energy of the core charge distribution:               0.00000000000821
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65857143948803
+  Hartree energy:                                               1.62092823770176
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47389837785729
+
+  Total energy:                                                -1.01534661839807
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015346618398077
+
+ DEBUG|           E(exx + 0.0010)          E(exx - 0.0010)          pv(numerical)
+ DEBUG|              -1.01513075              -1.01534662            -0.10793208
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00022204        -1.0151933712 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00014006        -1.0151894589  3.91E-06
+     3 DIIS/Diag.  0.23E-13    0.0     0.00008402        -1.0151909006 -1.44E-06
+     4 DIIS/Diag.  0.36E-12    0.0     0.00000018        -1.0151933894 -2.49E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002055       -0.0000002055
+  Core density on regular grids:                2.0000281691        0.0000281691
+  Total charge density on r-space grids:        0.0000279636
+  Total charge density g-space grids:           0.0000279636
+
+  Overlap energy of the core charge distribution:               0.00000000000780
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65845872070951
+  Hartree energy:                                               1.62101001808823
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47371421051141
+
+  Total energy:                                                -1.01519338944465
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015193389444698
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00025030        -1.0152843191 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00015790        -1.0152914147 -7.10E-06
+     3 DIIS/Diag.  0.22E-13    0.0     0.00009468        -1.0152889012  2.51E-06
+     4 DIIS/Diag.  0.14E-11    0.0     0.00000034        -1.0152843467  4.55E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002058       -0.0000002058
+  Core density on regular grids:                2.0000282092        0.0000282092
+  Total charge density on r-space grids:        0.0000280033
+  Total charge density g-space grids:           0.0000280033
+
+  Overlap energy of the core charge distribution:               0.00000000000809
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65850569834176
+  Hartree energy:                                               1.62097885081749
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47382097811467
+
+  Total energy:                                                -1.01528434668612
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015284346686308
+
+ DEBUG|           E(exy + 0.0010)          E(exy - 0.0010)          pv(numerical)
+ DEBUG|              -1.01519339              -1.01528435            -0.04547862
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00023875        -1.0152091624 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00015816        -1.0151997046  9.46E-06
+     3 DIIS/Diag.  0.12E-12    0.0     0.00009511        -1.0152030079 -3.30E-06
+     4 DIIS/Diag.  0.31E-11    0.0     0.00000060        -1.0152091969 -6.19E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002055       -0.0000002055
+  Core density on regular grids:                2.0000281738        0.0000281738
+  Total charge density on r-space grids:        0.0000279682
+  Total charge density g-space grids:           0.0000279682
+
+  Overlap energy of the core charge distribution:               0.00000000000787
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65842511193906
+  Hartree energy:                                               1.62102509117890
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47371148233244
+
+  Total energy:                                                -1.01520919694540
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015209196945841
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00028641        -1.0152686034 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00018957        -1.0152758052 -7.20E-06
+     3 DIIS/Diag.  0.30E-12    0.0     0.00011412        -1.0152733975  2.41E-06
+     4 DIIS/Diag.  0.28E-11    0.0     0.00000062        -1.0152686335  4.76E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002058       -0.0000002058
+  Core density on regular grids:                2.0000282040        0.0000282040
+  Total charge density on r-space grids:        0.0000279982
+  Total charge density g-space grids:           0.0000279982
+
+  Overlap energy of the core charge distribution:               0.00000000000802
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65853958660158
+  Hartree energy:                                               1.62096354315822
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47382384551690
+
+  Total energy:                                                -1.01526863348786
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015268633488262
+
+ DEBUG|           E(eyy + 0.0010)          E(eyy - 0.0010)          pv(numerical)
+ DEBUG|              -1.01520920              -1.01526863            -0.02971827
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00024852        -1.0152388989 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00016436        -1.0152355099  3.39E-06
+     3 DIIS/Diag.  0.54E-12    0.0     0.00009903        -1.0152365694 -1.06E-06
+     4 DIIS/Diag.  0.24E-11    0.0     0.00000049        -1.0152389352 -2.37E-06
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002057       -0.0000002057
+  Core density on regular grids:                2.0000281891        0.0000281891
+  Total charge density on r-space grids:        0.0000279835
+  Total charge density g-space grids:           0.0000279835
+
+  Overlap energy of the core charge distribution:               0.00000000000795
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65848210327583
+  Hartree energy:                                               1.62099445615509
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47376757686970
+
+  Total energy:                                                -1.01523893516962
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015238935169964
+
+ STRESS| Numerical stress tensor [hartree/bohr]
+ STRESS|                        x                   y                   z
+ STRESS|      x       -3.43954477827E-04  -1.44929811049E-04   0.00000000000E+00
+ STRESS|      y       -1.44929811049E-04  -9.47052341296E-05   0.00000000000E+00
+ STRESS|      z        0.00000000000E+00   0.00000000000E+00   0.00000000000E+00
+ STRESS| 1/3 Trace                                            -1.46219903985E-04
+ STRESS| Determinant                                           0.00000000000E+00
+
+ STRESS| Eigenvectors and eigenvalues of the numerical stress tensor [hartree/bohr]
+ STRESS|                        1                   2                   3
+ STRESS| Eigenvalues  -4.10473640867E-04  -2.81860710894E-05   0.00000000000E+00
+ STRESS|      x           0.908843801122     -0.417136602520      0.000000000000
+ STRESS|      y           0.417136602520      0.908843801122      0.000000000000
+ STRESS|      z           0.000000000000      0.000000000000      1.000000000000
+
+ **************************** NUMERICAL STRESS END *****************************
+
+ DEBUG| Numerical pv_virial [a.u.]
+ DEBUG|                  -0.107932075244     -0.045478620805      0.000000000000
+ DEBUG|                  -0.045478620805     -0.029718271210      0.000000000000
+ DEBUG|                   0.000000000000      0.000000000000      0.000000000000
+
+ DEBUG| Analytical pv_virial [a.u.]
+ DEBUG|                  -0.107898162102     -0.045494248410      0.000000000000
+ DEBUG|                  -0.045494248410     -0.029708802331      0.000000000000
+ DEBUG|                   0.000000000000      0.000000000000      0.000000000000
+
+ DEBUG| Difference pv_virial [a.u.]
+ DEBUG|                  -0.000033913143      0.000015627605      0.000000000000
+ DEBUG|                   0.000015627605     -0.000009468880      0.000000000000
+ DEBUG|                   0.000000000000      0.000000000000      0.000000000000
+ DEBUG| Sum of differences                                        0.000074637232
+ DEBUG| Periodic-subspace sum of differences                      0.000074637232
+
+ DEBUG| Relative error pv_virial
+ DEBUG| Threshold value for error check [a.u.]                    1.00000000E-05
+ DEBUG|                           0.03 %             -0.03 %                 - %
+ DEBUG|                          -0.03 %              0.03 %                 - %
+ DEBUG|                              - %                 - %                 - %
+ DEBUG| Maximum accepted error                                            0.20 %
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00018279        -1.0152389128 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00011521        -1.0152399788 -1.07E-06
+     3 DIIS/Diag.  0.92E-12    0.0     0.00006919        -1.0152397230  2.56E-07
+     4 DIIS/Diag.  0.38E-11    0.0     0.00000055        -1.0152389352  7.88E-07
+
+  *** SCF run converged in     4 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002057       -0.0000002057
+  Core density on regular grids:                2.0000281891        0.0000281891
+  Total charge density on r-space grids:        0.0000279835
+  Total charge density g-space grids:           0.0000279835
+
+  Overlap energy of the core charge distribution:               0.00000000000795
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65848222985888
+  Hartree energy:                                               1.62099438854508
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47376763584247
+
+  Total energy:                                                -1.01523893516935
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015238935169699
+
+ FORCES| Atomic forces [hartree/bohr]
+ FORCES|   Atom     x               y               z               |f|
+ FORCES|      1  6.06949970E-02  2.44778883E-02 -1.32494809E-03   6.54584232E-02
+ FORCES|      2 -5.65598689E-02 -3.17854887E-02  1.29907390E-03   6.48924006E-02
+ FORCES| Sum     4.13512808E-03 -7.30760040E-03 -2.58741866E-05
+ FORCES| Total atomic force                                       8.39648601E-03
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00011543        -1.0152996609 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00007279        -1.0153009842 -1.32E-06
+     3 DIIS/Diag.  0.24E-11    0.0     0.00004368        -1.0153004793  5.05E-07
+     4 DIIS/Diag.  0.11E-10    0.0     0.00000110        -1.0152996662  8.13E-07
+     5 DIIS/Diag.  0.57E-11    0.0     0.00000018        -1.0152996662 -1.12E-12
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002053       -0.0000002053
+  Core density on regular grids:                2.0000281570        0.0000281570
+  Total charge density on r-space grids:        0.0000279517
+  Total charge density g-space grids:           0.0000279517
+
+  Overlap energy of the core charge distribution:               0.00000000000811
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65850617210871
+  Hartree energy:                                               1.62097125600787
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47382917662249
+
+  Total energy:                                                -1.01529966623658
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015299666236730
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.1     0.00015524        -1.0151782648 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00010289        -1.0151720617  6.20E-06
+     3 DIIS/Diag.  0.73E-11    0.0     0.00006188        -1.0151742257 -2.16E-06
+     4 DIIS/Diag.  0.34E-10    0.0     0.00000188        -1.0151782794 -4.05E-06
+     5 DIIS/Diag.  0.17E-10    0.0     0.00000030        -1.0151782794 -3.31E-12
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002061       -0.0000002061
+  Core density on regular grids:                2.0000282199        0.0000282199
+  Total charge density on r-space grids:        0.0000280138
+  Total charge density g-space grids:           0.0000280138
+
+  Overlap energy of the core charge distribution:               0.00000000000778
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65845818408310
+  Hartree energy:                                               1.62101746815523
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47370601387377
+
+  Total energy:                                                -1.01517827936645
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015178279366876
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1      -1.01529967      -1.01517828       0.06069343       0.06069500
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00030135        -1.0152633836 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00019966        -1.0152744784 -1.11E-05
+     3 DIIS/Diag.  0.23E-10    0.0     0.00012010        -1.0152706538  3.82E-06
+     4 DIIS/Diag.  0.10E-09    0.0     0.00000329        -1.0152634292  7.22E-06
+     5 DIIS/Diag.  0.53E-10    0.0     0.00000053        -1.0152634292 -1.03E-11
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002061       -0.0000002061
+  Core density on regular grids:                2.0000282262        0.0000282262
+  Total charge density on r-space grids:        0.0000280201
+  Total charge density g-space grids:           0.0000280201
+
+  Overlap energy of the core charge distribution:               0.00000000000804
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65849622690100
+  Hartree energy:                                               1.62099067130516
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47380240967863
+
+  Total energy:                                                -1.01526342920322
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015263429204553
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00033324        -1.0152144234 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00022076        -1.0152021050  1.23E-05
+     3 DIIS/Diag.  0.77E-10    0.0     0.00013281        -1.0152063937 -4.29E-06
+     4 DIIS/Diag.  0.36E-09    0.0     0.00000643        -1.0152144803 -8.09E-06
+     5 DIIS/Diag.  0.18E-09    0.0     0.00000104        -1.0152144804 -3.67E-11
+     6 DIIS/Diag.  0.15E-09    0.0     0.00000034        -1.0152144804 -4.70E-12
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002052       -0.0000002052
+  Core density on regular grids:                2.0000281515        0.0000281515
+  Total charge density on r-space grids:        0.0000279463
+  Total charge density g-space grids:           0.0000279463
+
+  Overlap energy of the core charge distribution:               0.00000000000786
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65846814214728
+  Hartree energy:                                               1.62099808128303
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47373278608326
+
+  Total energy:                                                -1.01521448038388
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015214480385354
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1      -1.01526343      -1.01521448       0.02447441       0.02447789
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00028955        -1.0152377517 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00019182        -1.0152487119 -1.10E-05
+     3 DIIS/Diag.  0.27E-09    0.0     0.00011545        -1.0152449277  3.78E-06
+     4 DIIS/Diag.  0.14E-08    0.0     0.00001407        -1.0152377969  7.13E-06
+     5 DIIS/Diag.  0.64E-09    0.0     0.00000224        -1.0152377971 -1.55E-10
+     6 DIIS/Diag.  0.54E-09    0.0     0.00000090        -1.0152377971 -1.91E-11
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002084       -0.0000002084
+  Core density on regular grids:                2.0000285969        0.0000285969
+  Total charge density on r-space grids:        0.0000283885
+  Total charge density g-space grids:           0.0000283885
+
+  Overlap energy of the core charge distribution:               0.00000000000801
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65849409210270
+  Hartree energy:                                               1.62101021884981
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47379419030255
+
+  Total energy:                                                -1.01523779708082
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015237797088057
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00023853        -1.0152404089 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00016092        -1.0152314213  8.99E-06
+     3 DIIS/Diag.  0.93E-09    0.0     0.00013771        -1.0152345518 -3.13E-06
+     4 DIIS/Diag.  0.56E-08    0.0     0.00003009        -1.0152404416 -5.89E-06
+     5 DIIS/Diag.  0.23E-08    0.0     0.00000473        -1.0152404422 -6.49E-10
+     6 DIIS/Diag.  0.19E-08    0.0     0.00000213        -1.0152404423 -7.66E-11
+     7 DIIS/Diag.  0.18E-08    0.0     0.00004792        -1.0152404423 -3.22E-11
+     8 DIIS/Diag.  0.49E-16    0.0     4.2676E-09        -1.0152404427 -3.54E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002029       -0.0000002029
+  Core density on regular grids:                2.0000277744        0.0000277744
+  Total charge density on r-space grids:        0.0000275715
+  Total charge density g-space grids:           0.0000275715
+
+  Overlap energy of the core charge distribution:               0.00000000000788
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65847038833475
+  Hartree energy:                                               1.62097814198362
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47374105526439
+
+  Total energy:                                                -1.01524044267692
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015240442676922
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    1      -1.01523780      -1.01524044      -0.00132279      -0.00132495
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x          0.06069343      0.06069500   0.00000156       -0.00
+ DEBUG|    1      y          0.02447441      0.02447789   0.00000348       -0.01
+ DEBUG|    1      z         -0.00132279     -0.00132495  -0.00000215       -0.16
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00014255        -1.0151824152 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00013778        -1.0151877669 -5.35E-06
+     3 DIIS/Diag.  0.72E-09    0.0     0.00011995        -1.0151859176  1.85E-06
+     4 DIIS/Diag.  0.44E-08    0.0     0.00002728        -1.0151824277  3.49E-06
+     5 DIIS/Diag.  0.18E-08    0.0     0.00000428        -1.0151824283 -5.23E-10
+     6 DIIS/Diag.  0.15E-08    0.0     0.00000198        -1.0151824283 -6.12E-11
+     7 DIIS/Diag.  0.14E-08    0.0     0.00004220        -1.0151824284 -2.64E-11
+     8 DIIS/Diag.  0.19E-16    0.0     2.7654E-09        -1.0151824286 -2.75E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002057       -0.0000002057
+  Core density on regular grids:                2.0000281909        0.0000281909
+  Total charge density on r-space grids:        0.0000279851
+  Total charge density g-space grids:           0.0000279851
+
+  Overlap energy of the core charge distribution:               0.00000000000778
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65845825082915
+  Hartree energy:                                               1.62101328276670
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47370604449141
+
+  Total energy:                                                -1.01518242862656
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015182428626561
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00005954        -1.0152955438 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00007054        -1.0152975976 -2.05E-06
+     3 DIIS/Diag.  0.19E-09    0.0     0.00006185        -1.0152968891  7.09E-07
+     4 DIIS/Diag.  0.12E-08    0.0     0.00001426        -1.0152955459  1.34E-06
+     5 DIIS/Diag.  0.49E-09    0.0     0.00000223        -1.0152955461 -1.43E-10
+     6 DIIS/Diag.  0.41E-09    0.0     0.00000108        -1.0152955461 -1.66E-11
+     7 DIIS/Diag.  0.37E-09    0.0     0.00002194        -1.0152955461 -7.49E-12
+     8 DIIS/Diag.  0.26E-17    0.0     1.0894E-09        -1.0152955462 -7.43E-11
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002056       -0.0000002056
+  Core density on regular grids:                2.0000281858        0.0000281858
+  Total charge density on r-space grids:        0.0000279802
+  Total charge density g-space grids:           0.0000279802
+
+  Overlap energy of the core charge distribution:               0.00000000000811
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65850616594027
+  Hartree energy:                                               1.62097537955131
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47382917391123
+
+  Total energy:                                                -1.01529554615033
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015295546150331
+
+ DEBUG| Atom    E(x + 0.0010)    E(x - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2      -1.01518243      -1.01529555      -0.05655876      -0.05655987
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00025500        -1.0152070029 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00016893        -1.0151977197  9.28E-06
+     3 DIIS/Diag.  0.18E-10    0.0     0.00010162        -1.0152009445 -3.22E-06
+     4 DIIS/Diag.  0.82E-10    0.0     0.00000292        -1.0152070351 -6.09E-06
+     5 DIIS/Diag.  0.41E-10    0.0     0.00000047        -1.0152070351 -8.05E-12
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002058       -0.0000002058
+  Core density on regular grids:                2.0000281940        0.0000281940
+  Total charge density on r-space grids:        0.0000279882
+  Total charge density g-space grids:           0.0000279882
+
+  Overlap energy of the core charge distribution:               0.00000000000786
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65846816895903
+  Hartree energy:                                               1.62100551203349
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47373279839674
+
+  Total energy:                                                -1.01520703513515
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015207035136189
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00031975        -1.0152705452 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00021184        -1.0152824388 -1.19E-05
+     3 DIIS/Diag.  0.22E-10    0.0     0.00012742        -1.0152783375  4.10E-06
+     4 DIIS/Diag.  0.10E-09    0.0     0.00000320        -1.0152705976  7.74E-06
+     5 DIIS/Diag.  0.51E-10    0.0     0.00000052        -1.0152705976 -9.84E-12
+
+  *** SCF run converged in     5 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002056       -0.0000002056
+  Core density on regular grids:                2.0000281853        0.0000281853
+  Total charge density on r-space grids:        0.0000279797
+  Total charge density g-space grids:           0.0000279797
+
+  Overlap energy of the core charge distribution:               0.00000000000804
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65849623343380
+  Hartree energy:                                               1.62098349938099
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47380241265218
+
+  Total energy:                                                -1.01527059756814
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015270597569412
+
+ DEBUG| Atom    E(y + 0.0010)    E(y - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2      -1.01520704      -1.01527060      -0.03178122      -0.03178549
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00028683        -1.0152403725 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00019001        -1.0152295677  1.08E-05
+     3 DIIS/Diag.  0.91E-10    0.0     0.00011432        -1.0152333319 -3.76E-06
+     4 DIIS/Diag.  0.44E-09    0.0     0.00000730        -1.0152404165 -7.08E-06
+     5 DIIS/Diag.  0.21E-09    0.0     0.00000117        -1.0152404165 -4.56E-11
+     6 DIIS/Diag.  0.18E-09    0.0     0.00000041        -1.0152404166 -5.79E-12
+
+  *** SCF run converged in     6 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002029       -0.0000002029
+  Core density on regular grids:                2.0000277744        0.0000277744
+  Total charge density on r-space grids:        0.0000275715
+  Total charge density g-space grids:           0.0000275715
+
+  Overlap energy of the core charge distribution:               0.00000000000788
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65847027603369
+  Hartree energy:                                               1.62097822890801
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47374100376234
+
+  Total energy:                                                -1.01524041655154
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015240416553452
+
+ Extrapolation method: ASPC
+
+ Number of electrons:                                                          2
+ Number of occupied orbitals:                                                  1
+ Number of molecular orbitals:                                                 1
+
+ Number of orbital functions:                                                  2
+ Number of independent orbital functions:                                      2
+
+
+ SCF WAVEFUNCTION OPTIMIZATION
+
+  Step     Update method      Time    Convergence         Total energy    Change
+  ------------------------------------------------------------------------------
+     1 P_Mix/Diag. 0.40E+00    0.2     0.00023787        -1.0152377914 -1.02E+00
+     2 P_Mix/Diag. 0.40E+00    0.0     0.00015758        -1.0152467977 -9.01E-06
+     3 DIIS/Diag.  0.34E-09    0.0     0.00009486        -1.0152436857  3.11E-06
+     4 DIIS/Diag.  0.19E-08    0.0     0.00001696        -1.0152378225  5.86E-06
+     5 DIIS/Diag.  0.82E-09    0.0     0.00000268        -1.0152378227 -2.15E-10
+     6 DIIS/Diag.  0.70E-09    0.0     0.00000114        -1.0152378227 -2.60E-11
+     7 DIIS/Diag.  0.64E-09    0.0     0.00002891        -1.0152378227 -1.04E-11
+     8 DIIS/Diag.  0.48E-16    0.0     5.8787E-09        -1.0152378228 -1.29E-10
+
+  *** SCF run converged in     8 steps ***
+
+
+  Electronic density on regular grids:         -2.0000002084       -0.0000002084
+  Core density on regular grids:                2.0000285969        0.0000285969
+  Total charge density on r-space grids:        0.0000283885
+  Total charge density g-space grids:           0.0000283885
+
+  Overlap energy of the core charge distribution:               0.00000000000801
+  Self energy of the core charge distribution:                 -2.82094791773878
+  Core Hamiltonian energy:                                      0.65849397709349
+  Hartree energy:                                               1.62101025527486
+  Exchange-correlation energy:                                  0.00000000000000
+  Hartree-Fock Exchange energy:                                -0.47379413747768
+
+  Total energy:                                                -1.01523782284010
+ TREXIO| Could not reuse SCF MOs: SCF k-point symmetry data are distributed over k-point parallel groups
+ TREXIO| Diagonalizing the full k-point grid for export.
+ TREXIO| Writing trexio file tx_H2-2D-debug_0.h5
+
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]             -1.015237822840098
+
+ DEBUG| Atom    E(z + 0.0010)    E(z - 0.0010)     f(numerical)    f(analytical)
+ DEBUG|    2      -1.01524042      -1.01523782       0.00129686       0.00129907
+
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    2      x         -0.05655876     -0.05655987  -0.00000111       -0.00
+ DEBUG|    2      y         -0.03178122     -0.03178549  -0.00000427       -0.01
+ DEBUG|    2      z          0.00129686      0.00129907   0.00000222       -0.17
+
+ DEBUG|======================== BEGIN OF SUMMARY ===============================
+ DEBUG| Atom  Coordinate   f(numerical)   f(analytical)   Difference   Error [%]
+ DEBUG|    1      x          0.06069343      0.06069500   0.00000156       -0.00
+ DEBUG|    1      y          0.02447441      0.02447789   0.00000348       -0.01
+ DEBUG|    1      z         -0.00132279     -0.00132495  -0.00000215       -0.16
+ DEBUG|    2      x         -0.05655876     -0.05655987  -0.00000111       -0.00
+ DEBUG|    2      y         -0.03178122     -0.03178549  -0.00000427       -0.01
+ DEBUG|    2      z          0.00129686      0.00129907   0.00000222       -0.17
+ DEBUG| Sum of differences:                               0.00001479        0.17
+ DEBUG|======================== END OF SUMMARY =================================
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                DBCSR STATISTICS                             -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ COUNTER                                    TOTAL       BLAS       SMM       ACC
+ flops     1 x     1 x     1                   24       0.0%    100.0%      0.0%     
+ flops inhomo. stacks                           6     100.0%      0.0%      0.0%
+ flops total                        30.000000E+00      20.0%     80.0%      0.0%
+ flops max/rank                     16.000000E+00      25.0%     75.0%      0.0%
+ matmuls inhomo. stacks                         3     100.0%      0.0%      0.0%
+ matmuls total                                 15      20.0%     80.0%      0.0%
+ number of processed stacks                    14      14.3%     85.7%      0.0%
+ average stack size                                     1.5       1.0       0.0
+ marketing flops                    32.000000E+00
+ -------------------------------------------------------------------------------
+ # multiplications                              4
+ max memory usage/rank             878.129152E+06
+ # max total images/rank                        2
+ # max 3D layers                                1
+ # MPI messages exchanged                       8
+ MPI messages size (bytes):
+  total size                        64.000000E+00
+  min size                           0.000000E+00
+  max size                          16.000000E+00
+  average size                       8.000000E+00
+ MPI breakdown and total messages size (bytes):
+             size <=      128                   8                       64
+       128 < size <=     8192                   0                        0
+      8192 < size <=    32768                   0                        0
+     32768 < size <=   131072                   0                        0
+    131072 < size <=  4194304                   0                        0
+   4194304 < size <= 16777216                   0                        0
+  16777216 < size                               0                        0
+ -------------------------------------------------------------------------------
+
+ *** WARNING in dbcsr_mm.F:301 :: Using a non-square number of MPI ranks ***
+ *** might lead to poor performance. Used ranks: 2 Suggested: 1 4        ***
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Bcast                2                     12.
+ MP_Allreduce           35                     16.
+ MP_Alltoall            64                     26.
+ MP_ISend               30                     37.
+ MP_IRecv               26                     39.
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                GRID STATISTICS                              -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ LP    KERNEL             BACKEND                              COUNT     PERCENT
+ 0     collocate general  CPU                                  91991      67.41%
+ 0     integrate general  CPU                                  43851      32.13%
+ 1     integrate general  CPU                                    313       0.23%
+ 2     integrate general  CPU                                    313       0.23%
+ -------------------------------------------------------------------------------
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                             FFT TIMING REPORT                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ ROUTINE                          CALLS           SELF TIME          TOTAL TIME
+                                          AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
+ library                           4460     0.000     0.000     0.290     0.300
+ 2d_local                          2166     0.007     0.008     0.214     0.220
+ 2d_l_bw_o_36_24_12                 429     0.099     0.102     0.099     0.102
+ 2d_l_fw_o_36_24_12                 450     0.097     0.099     0.097     0.099
+ 1d_local                          2166     0.004     0.005     0.066     0.069
+ 1d_l_bw_o_24_433                   429     0.015     0.030     0.015     0.030
+ 1d_l_fw_o_24_433                   450     0.014     0.028     0.014     0.028
+ register_2d_local                   64     0.001     0.001     0.010     0.010
+ register_2d_l_fw_o_36_24_12          8     0.005     0.005     0.005     0.005
+ 2d_l_fw_o_20_12_6                  286     0.004     0.004     0.004     0.004
+ register_2d_l_bw_o_36_24_12          8     0.004     0.004     0.004     0.004
+ 2d_l_bw_o_20_12_6                  143     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_12_121                   286     0.001     0.002     0.001     0.002
+ 2d_l_fw_o_12_8_4                   286     0.002     0.002     0.002     0.002
+ 2d_l_fw_o_8_4_2                    286     0.001     0.001     0.001     0.001
+ 1d_l_bw_o_12_121                   143     0.001     0.001     0.001     0.001
+ register_1d_local                   64     0.000     0.000     0.001     0.001
+ 1d_l_fw_o_8_49                     286     0.000     0.001     0.000     0.001
+ 2d_l_bw_o_12_8_4                   143     0.001     0.001     0.001     0.001
+ 1d_l_fw_o_4_17                     286     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_8_49                     143     0.000     0.001     0.000     0.001
+ 2d_l_bw_o_8_4_2                    143     0.001     0.001     0.001     0.001
+ register_1d_l_fw_o_24_433            8     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_4_17                     143     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_433            8     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_20_12_6           8     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_8_4_2             8     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_12_8_4            8     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_8_4_2             8     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_12_8_4            8     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_20_12_6           8     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_4_17              8     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_12_121            8     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_4_17              8     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_49              8     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_12_121            8     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_49              8     0.000     0.000     0.000     0.000
+ -------------------------------------------------------------------------------
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                          OFFLOAD MEMPOOL STATISTICS                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
+ Host                                                  8           0           0
+ -------------------------------------------------------------------------------
+
+ MEMORY| Estimated peak process memory [MiB]                                 185
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                         MESSAGE PASSING PERFORMANCE                         -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+
+ ROUTINE             CALLS      AVE VOLUME [Bytes]
+ MP_Group               85
+ MP_Bcast             2675                   9173.
+ MP_Allreduce        15279                    211.
+ MP_Gather             868                    439.
+ MP_Sync                32
+ MP_Alltoall          3450                  93376.
+ MP_SendRecv          1165                  25565.
+ MP_ISendRecv          574                  24716.
+ MP_Wait               574
+ MP_comm_split          44
+ -------------------------------------------------------------------------------
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                           R E F E R E N C E S                               -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ 
+ CP2K version 2026.2 (Development Version), the CP2K developers group (2026).
+ CP2K is freely available from https://www.cp2k.org/ .
+ 
+ M. Iannuzzi, J. Wilhelm, F. Stein, A. Bussy, H. Elgabarty, D. Golze, A. Hehn, 
+ M. Graml, S. Marek, B. Sertcan Gökmen, C. Schran, H. Forbert, R. Z. 
+ Khaliullin, A. Kozhevnikov, M. Taillefumier, R. Meli, V. V. Rybkin, M. Brehm, 
+ R. Schade, O. Schütt, J. V. Pototschnig, H. Mirhosseini, A. Knüpfer, D. Marx, 
+ M. Krack, J. Hutter, T. D. Kühne.
+ J. Phys. Chem. B 130, 1237-1310 (2026).
+ The CP2K Program Package Made Simple.
+ https://doi.org/10.1021/acs.jpcb.5c05851
+
+ T. D. Kühne, M. Iannuzzi, M. Del Ben, V. V. Rybkin, P. Seewald, F. Stein, T. 
+ Laino, R. Z. Khaliullin, O. Schütt, F. Schiffmann, D. Golze, J. Wilhelm, S. 
+ Chulkov, M. H. Bani-Hashemian, V. Weber, U. Borstnik, M. Taillefumier, A. S. 
+ Jakobovits, A. Lazzaro, H. Pabst, T. Müller, R. Schade, M. Guidon, S. 
+ Andermatt, N. Holmberg, G. K. Schenter, A. Hehn, A. Bussy, F. Belleflamme, G. 
+ Tabacchi, A. Glöß, M. Lass, I. Bethune, C. J. Mundy, C. Plessl, M. Watkins, 
+ J. VandeVondele, M. Krack, J. Hutter.
+ J. Chem. Phys. 152, 194103 (2020).
+ CP2K: An electronic structure and molecular dynamics software package - 
+ Quickstep: Efficient and accurate electronic structure calculations.
+ https://doi.org/10.1063/5.0007045
+
+ O. Schuett, P. Messmer, J. Hutter, J. VandeVondele.
+ Electronic Structure Calculations on Graphics Processing Units, 173-190 (2016).
+ GPU-Accelerated Sparse Matrix-Matrix Multiplication for Linear Scaling Density 
+ Functional Theory.
+ https://doi.org/10.1002/9781118670712.ch8
+
+ U. Borstnik, J. VandeVondele, V. Weber, J. Hutter.
+ Parallel Comput. 40, 47-58 (2014).
+ Sparse matrix multiplication: The distributed block-compressed sparse row 
+ library.
+ https://doi.org/10.1016/j.parco.2014.03.012
+
+ M. Guidon, J. Hutter, J. VandeVondele.
+ J. Chem. Theory Comput. 6, 2348-2364 (2010).
+ Auxiliary Density Matrix Methods for Hartree-Fock Exchange Calculations.
+ https://doi.org/10.1021/ct1002225
+
+ M. Guidon, J. Hutter, J. VandeVondele.
+ J. Chem. Theory Comput. 5, 3010-3021 (2009).
+ Robust Periodic Hartree-Fock Exchange for Large-Scale Simulations Using 
+ Gaussian Basis Sets.
+ https://doi.org/10.1021/ct900494g
+
+ M. Guidon, F. Schiffmann, J. Hutter, J. VandeVondele.
+ J. Chem. Phys. 128, 214104 (2008).
+ Ab initio molecular dynamics using hybrid density functionals.
+ https://doi.org/10.1063/1.2931945
+
+ T. D. Kühne, M. Krack, F. R. Mohamed, M. Parrinello.
+ Phys. Rev. Lett. 98, 066401 (2007).
+ Efficient and accurate Car-Parrinello-like approach to Born-Oppenheimer 
+ molecular dynamics.
+ https://doi.org/10.1103/PhysRevLett.98.066401
+
+ J. VandeVondele, M. Krack, F. Mohamed, M. Parrinello, T. Chassaing, J. Hutter.
+ Comput. Phys. Commun. 167, 103-128 (2005).
+ QUICKSTEP: Fast and accurate density functional calculations using a mixed 
+ Gaussian and plane waves approach.
+ https://doi.org/10.1016/j.cpc.2004.12.014
+
+ M. Krack.
+ Theor. Chem. Acc. 114, 145-152 (2005).
+ Pseudopotentials for H to Kr optimized for gradient-corrected 
+ exchange-correlation functionals.
+ https://doi.org/10.1007/s00214-005-0655-y
+
+ J. Kolafa.
+ J. Comput. Chem. 25, 335-342 (2004).
+ Time-reversible always stable predictor-corrector method for molecular dynamics 
+ of polarizable molecules.
+ https://doi.org/10.1002/jcc.10385
+
+ G. J. Martyna, M. E. Tuckerman.
+ J. Chem. Phys. 110, 2810-2821 (1999).
+ A reciprocal space based method for treating long range interactions in ab 
+ initio and force-field-based calculations in clusters.
+ https://doi.org/10.1063/1.477923
+
+ C. Hartwigsen, S. Goedecker, J. Hutter.
+ Phys. Rev. B 58, 3641-3662 (1998).
+ Relativistic separable dual-space Gaussian pseudopotentials from H to Rn.
+ https://doi.org/10.1103/PhysRevB.58.3641
+
+ G. Lippert, J. Hutter, M. Parrinello.
+ Mol. Phys. 92, 477-487 (1997).
+ A hybrid Gaussian and plane wave density functional scheme.
+ https://doi.org/10.1080/002689797170220
+
+ S. Goedecker, M. Teter, J. Hutter.
+ Phys. Rev. B 54, 1703-1710 (1996).
+ Separable dual-space Gaussian pseudopotentials.
+ https://doi.org/10.1103/PhysRevB.54.1703
+
+ C.-L. Fu, K.-M. Ho.
+ Phys. Rev. B 28, 5480-5486 (1983).
+ First-principles calculation of the equilibrium ground-state properties of 
+ transition metals: Applications to Nb and Mo.
+ https://doi.org/10.1103/PhysRevB.28.5480
+
+
+ -------------------------------------------------------------------------------
+ -                                                                             -
+ -                                T I M I N G                                  -
+ -                                                                             -
+ -------------------------------------------------------------------------------
+ SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
+                                MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
+ CP2K                                 1  1.0    0.081    0.082   11.099   11.100
+ qs_energies                         21  2.1    0.027    0.027    9.858    9.859
+ scf_env_do_scf                      21  3.1    0.001    0.002    8.084    8.084
+ scf_env_do_scf_inner_loop          122  4.2    0.022    0.028    8.082    8.082
+ rebuild_ks_matrix                  143  5.8    0.001    0.001    8.030    8.031
+ qs_ks_build_kohn_sham_matrix       143  6.8    0.060    0.063    8.029    8.030
+ qs_ks_update_qs_env                141  4.9    0.003    0.003    7.391    7.448
+ hfx_ks_matrix_kp                   143  7.8    0.028    0.029    5.020    5.047
+ four_center_exchange_kp            143  8.8    2.490    4.057    4.343    4.347
+ qs_forces                            2  2.0    0.006    0.006    2.835    2.836
+ calculate_rho_elec                 286  7.7    0.022    0.023    2.314    2.315
+ mp_sum_d                          1329  6.3    1.120    2.214    1.120    2.214
+ grid_collocate_task_list           286  8.7    1.442    1.522    1.442    1.522
+ admm_mo_calc_rho_aux_kp            143  7.8    0.013    0.013    1.324    1.326
+ qs_rho_update_rho_low              143  5.6    0.001    0.002    1.128    1.131
+ mp_bcast_dm                          3  9.0    0.544    1.087    0.544    1.087
+ sum_up_and_integrate               143  7.8    0.006    0.007    0.965    0.983
+ integrate_v_rspace                 143  8.8    0.007    0.007    0.959    0.976
+ density_rs2pw                      286  8.7    0.014    0.014    0.820    0.898
+ qs_ks_update_qs_env_forces           2  3.0    0.000    0.000    0.849    0.849
+ fft_wrap_pw1pw2                   2166  9.8    0.017    0.018    0.801    0.825
+ fft3d_ps                          2166 11.8    0.383    0.394    0.655    0.681
+ fft_wrap_pw1pw2_60                 879 10.5    0.024    0.025    0.656    0.679
+ grid_integrate_task_list           143  9.8    0.630    0.668    0.630    0.668
+ dbcsr_add_d                      14872  8.8    0.019    0.020    0.621    0.648
+ dbcsr_add_anytype                14872  9.8    0.095    0.100    0.602    0.628
+ scf_post_calculation_gpw            21  3.1    0.004    0.005    0.442    0.497
+ write_available_results             21  4.1    0.001    0.001    0.436    0.493
+ write_mo_dependent_results          21  5.1    0.005    0.005    0.429    0.485
+ write_trexio                        21  6.1    0.176    0.343    0.424    0.479
+ transfer_rs2pw                    1165  9.6    0.015    0.016    0.323    0.413
+ potential_pw2rs                    143  9.8    0.006    0.006    0.306    0.333
+ transfer_rs2pw_60                  307 10.5    0.090    0.095    0.238    0.329
+ dbcsr_finalize                   64632 10.1    0.127    0.130    0.303    0.314
+ admm_mo_merge_ks_matrix            143  7.8    0.001    0.001    0.254    0.300
+ init_scf_run                        21  3.1    0.000    0.000    0.299    0.299
+ merge_ks_matrix_none_kp            143  8.8    0.001    0.001    0.253    0.299
+ scf_env_initial_rho_setup           21  4.1    0.001    0.002    0.298    0.299
+ admm_orbital_ks_images_kp          143  9.8    0.019    0.020    0.252    0.298
+ qs_energies_init_hamiltonians       21  3.1    0.007    0.007    0.294    0.296
+ dbcsr_dot_batch                    287  7.8    0.073    0.079    0.208    0.266
+ evaluate_core_matrix_traces        143  5.8    0.001    0.001    0.208    0.265
+ mp_sendrecv_dv                    1165 11.6    0.170    0.265    0.170    0.265
+ calculate_ptrace_kp                286  6.8    0.003    0.003    0.207    0.264
+ kpoint_density_transform           434  9.0    0.023    0.025    0.231    0.241
+ four_center_derivatives_kp           2  8.0    0.172    0.239    0.174    0.241
+ mp_sum_iv                         2059  9.6    0.120    0.235    0.120    0.235
+ kpoint_operator_prepare            350  9.0    0.050    0.051    0.183    0.231
+ -------------------------------------------------------------------------------
+
+ The number of warnings for this run is : 1
+ 
+ -------------------------------------------------------------------------------
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-28 00:40:09.183
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login3
+ **    ****   ******    PROGRAM RAN BY                                  eprop2d1
+ ***** **    ** ** **   PROGRAM PROCESS ID                                292658
+  **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
+                                           /30_cp2k_magnetic_scf/0405_trexio_ful
+                                           l_kpoint_mesh/cases/st3/H2/fix

@@ -18,10 +18,10 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-27 23:24:56.490
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-28 00:44:16.727
  ***** ** ***  *** **   PROGRAM STARTED ON                              n2login3
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                               4065918
+ ***** **    ** ** **   PROGRAM PROCESS ID                                321174
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
                                            /30_cp2k_magnetic_scf/0405_trexio_ful
                                            l_kpoint_mesh/cases/edge_final/H2_USP
@@ -32,7 +32,7 @@
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas trexio libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-27 23:24:10
+ CP2K| Program compiled at                                   2026-12-28 00:39:20
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -74,12 +74,12 @@
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
  MEMORY| MemTotal            527664580     527664580     527664580     527664580
- MEMORY| MemFree             447017656     447017656     447021184     447019504
- MEMORY| Buffers                645652        645652        645652        645652
- MEMORY| Cached               37608304      37608304      37608304      37608304
- MEMORY| Slab                 12457540      12457540      12457540      12457540
- MEMORY| SReclaimable          6931608       6931608       6931608       6931608
- MEMORY| MemLikelyFree       485177544     485177544     485181072     485179392
+ MEMORY| MemFree             446527856     446527856     446529872     446529032
+ MEMORY| Buffers                653864        653864        653864        653864
+ MEMORY| Cached               37156616      37156612      37156616      37156613
+ MEMORY| Slab                 12583516      12583516      12583516      12583516
+ MEMORY| SReclaimable          7086836       7086836       7086836       7086836
+ MEMORY| MemLikelyFree       484391464     484391464     484393480     484392640
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -392,12 +392,12 @@
  *******************************************************************************
  *   ___                                                                       *
  *  /   \                                                                      *
- * [ABORT]  TREXIO%FULL_KPOINT_GRID cannot calculate the missing k-points with *
- *  \___/  ROKS, HAIRY_PROBES, PLUS_U_METHOD LOWDIN or TENSORIAL, or ultrasoft *
- *    |      or PAW pseudopotentials. Use KPOINTS%FULL_GRID T with SYMMETRY F. *
+ * [ABORT]  TREXIO%FULL_KPOINT_GRID cannot recalculate the orbitals with ROKS, *
+ *  \___/    HAIRY_PROBES, PLUS_U_METHOD LOWDIN or TENSORIAL, or ultrasoft or  *
+ *    |       PAW pseudopotentials. Use KPOINTS%FULL_GRID T with SYMMETRY F.   *
  *  O/|                                                                        *
  * /| |                                                                        *
- * / \                                                     trexio_utils.F:1269 *
+ * / \                                                     trexio_utils.F:1268 *
  *******************************************************************************
 
 
@@ -412,7 +412,7 @@
             1 CP2K
 --------------------------------------------------------------------------
 MPI_ABORT was invoked on rank 0 in communicator MPI_COMM_WORLD
-  Proc: [[8440,1],0]
+  Proc: [[42626,1],0]
   Errorcode: 1
 
 NOTE: invoking MPI_ABORT causes Open MPI to kill all MPI processes.

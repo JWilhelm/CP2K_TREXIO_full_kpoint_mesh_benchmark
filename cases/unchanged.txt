@@ -1,11 +1,11 @@
 diamond/general                nk 8 8 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
 diamond/real                   nk 8 8 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
-diamond/gamma                  nk 1 1 d_weight 0.0e+00  d_energy 6.0e-11 meV  d_occ 0.0e+00  d_projector 1.4e-14
+diamond/gamma                  nk 1 1 d_weight 0.0e+00  d_energy 6.0e-11 meV  d_occ 0.0e+00  d_projector 8.5e-15
 diamond/no_keyword             nk 32 32 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
 diamond/full_grid              nk 64 64 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
 diamond/centered_full_grid     nk 64 64 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
 diamond/macdonald_full_grid    nk 27 27 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
-diamond/symmetry_T             nk 64 64 d_weight 0.0e+00  d_energy 6.8e-11 meV  d_occ 0.0e+00  d_projector 9.5e-13
-diamond/inversion_only         nk 64 64 d_weight 0.0e+00  d_energy 5.0e-11 meV  d_occ 0.0e+00  d_projector 6.5e-13
+diamond/symmetry_T             nk 64 64 d_weight 0.0e+00  d_energy 8.2e-11 meV  d_occ 0.0e+00  d_projector 8.3e-13
+diamond/inversion_only         nk 64 64 d_weight 0.0e+00  d_energy 8.3e-11 meV  d_occ 0.0e+00  d_projector 5.9e-13
 MoS2/full_grid                 nk 36 36 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
 Fe/full_grid                   nk 27 27 d_weight 0.0e+00  d_energy 0.0e+00 meV  d_occ 0.0e+00  d_projector 0.0e+00
