@@ -1,0 +1,8 @@
+Al_ROKS_OT_default d_weight 0.0e+00  d_energy 1.3e+03 meV  d_occ 4.1e-05  d_projector 5.2e+01
+Al_ROKS_OT_one_group d_weight 0.0e+00  d_energy 1.3e+03 meV  d_occ 1.7e-08  d_projector 5.2e+01
+NiO_LOWDIN_default d_weight 0.0e+00  d_energy 2.7e+03 meV  d_occ 2.2e-01  d_projector 9.9e-01
+NiO_LOWDIN_one_group d_weight 0.0e+00  d_energy 2.7e+03 meV  d_occ 2.2e-01  d_projector 9.9e-01
+NiO_TENSORIAL_default d_weight 0.0e+00  d_energy 3.0e+03 meV  d_occ 1.1e-01  d_projector 8.1e-01
+NiO_TENSORIAL_one_group d_weight 0.0e+00  d_energy 3.0e+03 meV  d_occ 1.1e-01  d_projector 8.1e-01
+H2_USPP_default d_weight 0.0e+00  d_energy 1.7e+04 meV  d_occ 0.0e+00  d_projector 0.0e+00
+H2_USPP_one_group d_weight 0.0e+00  d_energy 1.7e+04 meV  d_occ 0.0e+00  d_projector 0.0e+00
