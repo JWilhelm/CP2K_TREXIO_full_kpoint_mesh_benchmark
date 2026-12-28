@@ -12,27 +12,27 @@
  DBCSR| Use Communication thread                                               T (U)
  DBCSR| Communication thread load                                             87 (D)
  DBCSR| MPI: My process id                                                     0
- DBCSR| MPI: Number of processes                                               3
+ DBCSR| MPI: Number of processes                                               2
  DBCSR| OMP: Current number of threads                                         1
  DBCSR| OMP: Max number of threads                                             1
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-28 00:44:52.266
- ***** ** ***  *** **   PROGRAM STARTED ON                              n2login3
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-28 11:48:50.507
+ ***** ** ***  *** **   PROGRAM STARTED ON                              n2login1
  **    ****   ******    PROGRAM STARTED BY                              eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                                324127
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2134437
   **** **  *******  **  PROGRAM STARTED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
                                            /30_cp2k_magnetic_scf/0405_trexio_ful
-                                           l_kpoint_mesh/cases/edge_final/NiO_MU
-                                           LLIKEN_one_group
+                                           l_kpoint_mesh/cases/st10/NiO_MULLIKEN
+                                           /one_group/fix
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                      19fea69
  CP2K| cp2kflags: omp libint fftw3 libxc libxc_gpu parallel scalapack spglib ope
  CP2K|            nblas trexio libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-28 00:39:20
+ CP2K| Program compiled at                                   2026-12-28 11:47:38
  CP2K| Program compiled on                                                      
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
@@ -43,7 +43,7 @@
  CP2K| Data directory path    /scratch/hpc-prf-dyncrys/eprop2d1_Jan/30_cp2k_magn
  CP2K|                        etic_scf/0405_trexio_full_kpoint_mesh/runtime_fix/
  CP2K|                        data
- CP2K| Input file name                                                     a.inp
+ CP2K| Input file name                                                     r.inp
 
  GLOBAL| Force Environment number                                              1
  GLOBAL| Basis set file name                                        BASIS_MOLOPT
@@ -64,7 +64,7 @@
  GLOBAL| Grid backend                                                       AUTO
  GLOBAL| Global print level                                               MEDIUM
  GLOBAL| MPI I/O enabled                                                       T
- GLOBAL| Total number of message passing processes                             3
+ GLOBAL| Total number of message passing processes                             2
  GLOBAL| Number of distributed systems (nodes)                                 1
  GLOBAL| Number of threads for this process                                    1
  GLOBAL| This output is from process                                           0
@@ -73,13 +73,13 @@
 
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
- MEMORY| MemTotal            527664580     527664580     527664580     527664580
- MEMORY| MemFree             449839428     449838672     449839428     449838924
- MEMORY| Buffers                653956        653956        653956        653956
- MEMORY| Cached               37143028      37143024      37143028      37143025
- MEMORY| Slab                 12585596      12585596      12585596      12585596
- MEMORY| SReclaimable          7086884       7086884       7086884       7086884
- MEMORY| MemLikelyFree       487689616     487688860     487689616     487689112
+ MEMORY| MemTotal            527664592     527664592     527664592     527664592
+ MEMORY| MemFree             355183884     355183884     355186908     355185396
+ MEMORY| Buffers                957120        957120        957120        957120
+ MEMORY| Cached               37111304      37111304      37111304      37111304
+ MEMORY| Slab                  6988884       6988884       6988884       6988884
+ MEMORY| SReclaimable          3661592       3661592       3661592       3661592
+ MEMORY| MemLikelyFree       391020892     391020892     391023916     391022404
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -651,8 +651,8 @@
                         No outer SCF
 
  PW_GRID| Information for grid number                                          1
- PW_GRID| Grid distributed over                                     3 processors
- PW_GRID| Real space group dimensions                                     3    1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
  PW_GRID| the grid is blocked:                                                NO
  PW_GRID| Cutoff [a.u.]                                                    250.0
  PW_GRID| spherical cutoff:                                                   NO
@@ -662,14 +662,14 @@
  PW_GRID| Volume element (a.u.^3)  0.1925E-02     Volume (a.u.^3)       123.2155
  PW_GRID| Grid span                                                    FULLSPACE
  PW_GRID|   Distribution                         Average         Max         Min
- PW_GRID|   G-Vectors                            21333.3       21360       21320
- PW_GRID|   G-Rays                                 533.3         534         533
- PW_GRID|   Real Space Points                    21333.3       22400       20800
+ PW_GRID|   G-Vectors                            32000.0       32000       32000
+ PW_GRID|   G-Rays                                 800.0         800         800
+ PW_GRID|   Real Space Points                    32000.0       32000       32000
 
  PW_GRID| Information for grid number                                          2
  PW_GRID| Number of the reference grid                                         1
- PW_GRID| Grid distributed over                                     3 processors
- PW_GRID| Real space group dimensions                                     3    1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
  PW_GRID| the grid is blocked:                                                NO
  PW_GRID| Cutoff [a.u.]                                                     83.3
  PW_GRID| spherical cutoff:                                                   NO
@@ -679,14 +679,14 @@
  PW_GRID| Volume element (a.u.^3)  0.8913E-02     Volume (a.u.^3)       123.2155
  PW_GRID| Grid span                                                    FULLSPACE
  PW_GRID|   Distribution                         Average         Max         Min
- PW_GRID|   G-Vectors                             4608.0        4632        4584
- PW_GRID|   G-Rays                                 192.0         193         191
- PW_GRID|   Real Space Points                     4608.0        4608        4608
+ PW_GRID|   G-Vectors                             6912.0        6936        6888
+ PW_GRID|   G-Rays                                 288.0         289         287
+ PW_GRID|   Real Space Points                     6912.0        6912        6912
 
  PW_GRID| Information for grid number                                          3
  PW_GRID| Number of the reference grid                                         1
- PW_GRID| Grid distributed over                                     3 processors
- PW_GRID| Real space group dimensions                                     3    1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
  PW_GRID| the grid is blocked:                                                NO
  PW_GRID| Cutoff [a.u.]                                                     27.8
  PW_GRID| spherical cutoff:                                                   NO
@@ -696,14 +696,14 @@
  PW_GRID| Volume element (a.u.^3)  0.3651E-01     Volume (a.u.^3)       123.2155
  PW_GRID| Grid span                                                    FULLSPACE
  PW_GRID|   Distribution                         Average         Max         Min
- PW_GRID|   G-Vectors                             1125.0        1185        1095
- PW_GRID|   G-Rays                                  75.0          79          73
- PW_GRID|   Real Space Points                     1125.0        1125        1125
+ PW_GRID|   G-Vectors                             1687.5        1695        1680
+ PW_GRID|   G-Rays                                 112.5         113         112
+ PW_GRID|   Real Space Points                     1687.5        1800        1575
 
  PW_GRID| Information for grid number                                          4
  PW_GRID| Number of the reference grid                                         1
- PW_GRID| Grid distributed over                                     3 processors
- PW_GRID| Real space group dimensions                                     3    1
+ PW_GRID| Grid distributed over                                     2 processors
+ PW_GRID| Real space group dimensions                                     2    1
  PW_GRID| the grid is blocked:                                                NO
  PW_GRID| Cutoff [a.u.]                                                      9.3
  PW_GRID| spherical cutoff:                                                   NO
@@ -713,9 +713,9 @@
  PW_GRID| Volume element (a.u.^3)  0.2407         Volume (a.u.^3)       123.2155
  PW_GRID| Grid span                                                    FULLSPACE
  PW_GRID|   Distribution                         Average         Max         Min
- PW_GRID|   G-Vectors                              170.7         184         160
- PW_GRID|   G-Rays                                  21.3          23          20
- PW_GRID|   Real Space Points                      170.7         192         128
+ PW_GRID|   G-Vectors                              256.0         264         248
+ PW_GRID|   G-Rays                                  32.0          33          31
+ PW_GRID|   Real Space Points                      256.0         256         256
 
  POISSON| Solver                                                        PERIODIC
  POISSON| Periodicity                                                        XYZ
@@ -888,143 +888,143 @@
 
   Step     Update method      Time    Convergence         Total energy    Change
   ------------------------------------------------------------------------------
-     1 NoMix/Diag. 0.20E+00    1.0     1.07086365      -185.3932673438 -1.85E+02
-     2 Broy./Diag. 0.20E+00    1.4     0.34411812      -182.6332994823  2.76E+00
+     1 NoMix/Diag. 0.20E+00    2.2     1.07086365      -185.3932673438 -1.85E+02
+     2 Broy./Diag. 0.20E+00    3.7     0.34411812      -182.6332994823  2.76E+00
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     3 Broy./Diag. 0.20E+00    1.3     0.05876756      -184.7358534202 -2.10E+00
+     3 Broy./Diag. 0.20E+00    3.7     0.05876756      -184.7358534202 -2.10E+00
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     4 Broy./Diag. 0.20E+00    1.3     0.08110268      -184.8988888071 -1.63E-01
+     4 Broy./Diag. 0.20E+00    3.4     0.08110268      -184.8988888071 -1.63E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     5 Broy./Diag. 0.20E+00    1.3     0.03967857      -184.4683906250  4.30E-01
+     5 Broy./Diag. 0.20E+00    3.1     0.03967857      -184.4683906250  4.30E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     6 Broy./Diag. 0.20E+00    1.3     0.06215646      -184.9182639004 -4.50E-01
+     6 Broy./Diag. 0.20E+00    3.2     0.06215646      -184.9182639004 -4.50E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     7 Broy./Diag. 0.20E+00    1.5     0.00666002      -185.7911267197 -8.73E-01
+     7 Broy./Diag. 0.20E+00    3.2     0.00666002      -185.7911267197 -8.73E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     8 Broy./Diag. 0.20E+00    2.1     0.01182009      -185.5960845581  1.95E-01
+     8 Broy./Diag. 0.20E+00    3.7     0.01182009      -185.5960845581  1.95E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-     9 Broy./Diag. 0.20E+00    3.2     0.00450949      -185.3865221550  2.10E-01
+     9 Broy./Diag. 0.20E+00    4.8     0.00450949      -185.3865221550  2.10E-01
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    10 Broy./Diag. 0.20E+00    3.6     0.00250369      -185.3788701293  7.65E-03
+    10 Broy./Diag. 0.20E+00    5.7     0.00250369      -185.3788701293  7.65E-03
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    11 Broy./Diag. 0.20E+00    3.1     0.00307962      -185.3532802157  2.56E-02
+    11 Broy./Diag. 0.20E+00    3.6     0.00307962      -185.3532802157  2.56E-02
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    12 Broy./Diag. 0.20E+00    2.6     0.00085647      -185.3314758163  2.18E-02
+    12 Broy./Diag. 0.20E+00    3.3     0.00085647      -185.3314758163  2.18E-02
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    13 Broy./Diag. 0.20E+00    2.5     0.00038157      -185.3423747388 -1.09E-02
+    13 Broy./Diag. 0.20E+00    3.2     0.00038157      -185.3423747388 -1.09E-02
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    14 Broy./Diag. 0.20E+00    2.4     0.00038757      -185.3406400229  1.73E-03
+    14 Broy./Diag. 0.20E+00    3.5     0.00038757      -185.3406400229  1.73E-03
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    15 Broy./Diag. 0.20E+00    2.3     0.00009524      -185.3393178310  1.32E-03
+    15 Broy./Diag. 0.20E+00    3.4     0.00009524      -185.3393178310  1.32E-03
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    16 Broy./Diag. 0.20E+00    2.5     0.00012851      -185.3400195226 -7.02E-04
+    16 Broy./Diag. 0.20E+00    2.4     0.00012851      -185.3400195226 -7.02E-04
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    17 Broy./Diag. 0.20E+00    2.1     0.00003760      -185.3397542622  2.65E-04
+    17 Broy./Diag. 0.20E+00    2.3     0.00003760      -185.3397542622  2.65E-04
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    18 Broy./Diag. 0.20E+00    2.8     0.00000983      -185.3404234742 -6.69E-04
+    18 Broy./Diag. 0.20E+00    2.3     0.00000983      -185.3404234742 -6.69E-04
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    19 Broy./Diag. 0.20E+00    2.8     0.00001089      -185.3403623519  6.11E-05
+    19 Broy./Diag. 0.20E+00    2.5     0.00001089      -185.3403623519  6.11E-05
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    20 Broy./Diag. 0.20E+00    2.7     0.00000439      -185.3402262769  1.36E-04
+    20 Broy./Diag. 0.20E+00    2.5     0.00000439      -185.3402262769  1.36E-04
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    21 Broy./Diag. 0.20E+00    2.6     0.00000183      -185.3402475820 -2.13E-05
+    21 Broy./Diag. 0.20E+00    3.1     0.00000183      -185.3402475820 -2.13E-05
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    22 Broy./Diag. 0.20E+00    1.9     0.00000389      -185.3402195568  2.80E-05
+    22 Broy./Diag. 0.20E+00    2.4     0.00000389      -185.3402195568  2.80E-05
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    23 Broy./Diag. 0.20E+00    1.5     0.00000180      -185.3402061896  1.34E-05
+    23 Broy./Diag. 0.20E+00    2.3     0.00000180      -185.3402061896  1.34E-05
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    24 Broy./Diag. 0.20E+00    1.5     0.00000029      -185.3402318467 -2.57E-05
+    24 Broy./Diag. 0.20E+00    2.4     0.00000029      -185.3402318467 -2.57E-05
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    25 Broy./Diag. 0.20E+00    1.5     0.00000048      -185.3402227480  9.10E-06
+    25 Broy./Diag. 0.20E+00    2.4     0.00000048      -185.3402227480  9.10E-06
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    26 Broy./Diag. 0.20E+00    1.5     0.00000020      -185.3402189689  3.78E-06
+    26 Broy./Diag. 0.20E+00    2.4     0.00000020      -185.3402189689  3.78E-06
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    27 Broy./Diag. 0.20E+00    1.5     0.00000006      -185.3402216338 -2.66E-06
+    27 Broy./Diag. 0.20E+00    2.5     0.00000006      -185.3402216338 -2.66E-06
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    28 Broy./Diag. 0.20E+00    1.6     0.00000002      -185.3402217798 -1.46E-07
+    28 Broy./Diag. 0.20E+00    2.6     0.00000002      -185.3402217798 -1.46E-07
 
  *** WARNING in dft_plus_u.F:2530 :: DFT+U energy contribution is negative ***
  *** possibly due to unphysical Mulliken charges!                          ***
 
-    29 Broy./Diag. 0.20E+00    1.5     7.3188E-09      -185.3402221673 -3.87E-07
+    29 Broy./Diag. 0.20E+00    2.4     7.3188E-09      -185.3402221673 -3.87E-07
 
   *** SCF run converged in    29 steps ***
 
@@ -1036,16 +1036,16 @@
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:               -302.66538574967473
-  Core Hamiltonian energy:                                     84.55738204049780
-  Hartree energy:                                              53.26547039259771
+  Core Hamiltonian energy:                                     84.55738204049783
+  Hartree energy:                                              53.26547039259773
   Exchange-correlation energy:                                -20.42184726420045
   Electronic entropic energy:                                  -0.00000000015134
   Fermi energy:                                                 0.38916830426681
 
   DFT+U energy:                                                -0.07584158639123
 
-  Total energy:                                              -185.34022216732225
-  Total energy (extrapolated to T->0):                       -185.34022216724659
+  Total energy:                                              -185.34022216732220
+  Total energy (extrapolated to T->0):                       -185.34022216724654
  TREXIO| Reused SCF MO coefficients for the full k-point grid.
  TREXIO| Writing trexio file a-TREXIO.h5
 
@@ -1105,7 +1105,7 @@
  ROUTINE             CALLS      AVE VOLUME [Bytes]
  MP_Bcast                1                     12.
  MP_Allreduce           19                     21.
- MP_Alltoall          6144                   4683.
+ MP_Alltoall          6144                   4313.
  -------------------------------------------------------------------------------
 
  -------------------------------------------------------------------------------
@@ -1132,43 +1132,43 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                           2110     0.000     0.000     0.218     0.234
- 2d_local                          1047     0.003     0.003     0.146     0.154
- 2d_l_bw_o_40_40_13                 386     0.054     0.083     0.054     0.083
- 1d_local                          1047     0.002     0.002     0.060     0.064
- 2d_l_fw_o_40_40_13                 301     0.038     0.060     0.038     0.060
- 1d_l_bw_o_40_533                   386     0.019     0.031     0.019     0.031
- 1d_l_fw_o_40_533                   301     0.018     0.028     0.018     0.028
- register_2d_local                    8     0.000     0.000     0.012     0.015
- register_2d_l_fw_o_24_24_8           1     0.005     0.007     0.005     0.007
- register_2d_l_bw_o_24_24_8           1     0.003     0.005     0.003     0.005
- 2d_l_bw_o_24_24_8                   60     0.003     0.003     0.003     0.003
- 2d_l_fw_o_24_24_8                   60     0.002     0.002     0.002     0.002
- register_2d_l_fw_o_40_40_13          1     0.001     0.001     0.001     0.001
- 1d_l_bw_o_24_193                    60     0.000     0.001     0.000     0.001
- register_2d_l_bw_o_40_40_13          1     0.001     0.001     0.001     0.001
- 1d_l_fw_o_24_193                    60     0.000     0.001     0.000     0.001
+ library                           2110     0.000     0.000     0.369     0.435
+ 2d_local                          1047     0.003     0.003     0.248     0.292
+ 2d_l_bw_o_40_40_20                 386     0.142     0.169     0.142     0.169
+ 1d_local                          1047     0.002     0.003     0.104     0.125
+ 2d_l_fw_o_40_40_20                 301     0.093     0.106     0.093     0.106
+ 1d_l_bw_o_40_800                   386     0.056     0.068     0.056     0.068
+ 1d_l_fw_o_40_800                   301     0.042     0.049     0.042     0.049
+ register_2d_local                    8     0.000     0.000     0.015     0.017
+ register_2d_l_fw_o_24_24_12          1     0.006     0.007     0.006     0.007
+ 2d_l_bw_o_24_24_12                  60     0.005     0.007     0.005     0.007
+ register_2d_l_bw_o_24_24_12          1     0.005     0.005     0.005     0.005
+ 2d_l_fw_o_24_24_12                  60     0.003     0.004     0.003     0.004
+ 1d_l_bw_o_24_289                    60     0.001     0.002     0.001     0.002
+ register_2d_l_fw_o_40_40_20          1     0.002     0.002     0.002     0.002
+ 1d_l_fw_o_24_289                    60     0.001     0.002     0.001     0.002
+ register_2d_l_bw_o_40_40_20          1     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_15_15_8                   60     0.001     0.001     0.001     0.001
  register_1d_local                    8     0.000     0.000     0.001     0.001
- 2d_l_bw_o_15_15_5                   60     0.001     0.001     0.001     0.001
- 2d_l_fw_o_15_15_5                   60     0.000     0.001     0.000     0.001
- register_2d_l_fw_o_8_8_3             1     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_15_15_5           1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_24_193            1     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_24_193            1     0.000     0.000     0.000     0.000
- 1d_l_bw_o_15_79                     60     0.000     0.000     0.000     0.000
- 1d_l_fw_o_15_79                     60     0.000     0.000     0.000     0.000
- 2d_l_bw_o_8_8_3                     60     0.000     0.000     0.000     0.000
- 2d_l_fw_o_8_8_3                     60     0.000     0.000     0.000     0.000
- 1d_l_bw_o_8_23                      60     0.000     0.000     0.000     0.000
- 1d_l_fw_o_8_23                      60     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_15_15_5           1     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_8_8_3             1     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_40_533            1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_40_533            1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_8_23              1     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_15_79             1     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_8_23              1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_15_79             1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_15_15_8                   60     0.000     0.001     0.000     0.001
+ 1d_l_bw_o_15_113                    60     0.000     0.001     0.000     0.001
+ register_2d_l_fw_o_15_15_8           1     0.000     0.001     0.000     0.001
+ 1d_l_fw_o_15_113                    60     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_8_8_4                     60     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_289            1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_289            1     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_8_8_4                     60     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_8_33                      60     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_33                      60     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_8           1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_800            1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_8_8_4             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_800            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_113            1     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_33              1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_113            1     0.000     0.000     0.000     0.000
  -------------------------------------------------------------------------------
 
  -------------------------------------------------------------------------------
@@ -1177,19 +1177,19 @@
  -                                                                             -
  -------------------------------------------------------------------------------
  Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
- Host                                                  6           5           5
+ Host                                                  6           6           6
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                 322
+ MEMORY| Estimated peak process memory [MiB]                                 300
 
  -------------------------------------------------------------------------------
  ----                             MULTIGRID INFO                            ----
  -------------------------------------------------------------------------------
- count for grid        1:          42441          cutoff [a.u.]          250.00
- count for grid        2:          14958          cutoff [a.u.]           83.33
- count for grid        3:           9742          cutoff [a.u.]           27.78
- count for grid        4:           3762          cutoff [a.u.]            9.26
- total gridlevel count  :          70903
+ count for grid        1:          28769          cutoff [a.u.]          250.00
+ count for grid        2:          10374          cutoff [a.u.]           83.33
+ count for grid        3:           7150          cutoff [a.u.]           27.78
+ count for grid        4:           3002          cutoff [a.u.]            9.26
+ total gridlevel count  :          49295
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -1199,17 +1199,17 @@
 
  ROUTINE             CALLS      AVE VOLUME [Bytes]
  MP_Group                9
- MP_Bcast             1913                  94761.
- MP_Allreduce        48321                   4929.
- MP_Gather             180                 638296.
+ MP_Bcast             1913                 140426.
+ MP_Allreduce        48321                   7306.
+ MP_Gather             180                 957443.
  MP_Sync                 4
- MP_Alltoall          1291                1528712.
- MP_SendRecv           544                  52715.
- MP_ISendRecv          486                  58163.
- MP_Wait              1766
+ MP_Alltoall          1291                1633314.
+ MP_SendRecv           302                  69353.
+ MP_ISendRecv          243                  84085.
+ MP_Wait              1523
  MP_comm_split           4
- MP_ISend             1792                    632.
- MP_IRecv             1792                    632.
+ MP_ISend             1792                    875.
+ MP_IRecv             1792                    875.
  -------------------------------------------------------------------------------
 
 
@@ -1323,50 +1323,39 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.013    0.017   65.885   65.885
- qs_forces                            1  2.0    0.001    0.001   65.508   65.509
- qs_energies                          1  3.0    0.005    0.006   63.120   63.120
- scf_env_do_scf                       1  4.0    0.000    0.000   59.614   59.614
- scf_env_do_scf_inner_loop           29  5.0    0.033    0.036   59.614   59.614
- rebuild_ks_matrix                   30  6.9    0.000    0.000   27.747   27.750
- qs_ks_build_kohn_sham_matrix        30  7.9    0.060    0.062   27.747   27.750
- qs_ks_update_qs_env                 29  6.0    0.001    0.001   27.657   27.660
- qs_rho_update_rho_low               30  6.0    0.001    0.001   26.108   26.141
- calculate_rho_elec                  60  7.0    0.007    0.007   26.108   26.141
- sum_up_and_integrate                30  8.9    0.001    0.002   25.965   26.040
- integrate_v_rspace                  60  9.9    0.003    0.004   25.958   26.034
- grid_integrate_task_list            60 10.9   21.650   23.943   21.650   23.943
- grid_collocate_task_list            60  8.0   21.147   23.077   21.147   23.077
- transfer_rs2pw                     242  9.0    0.003    0.004    4.804    6.677
- transfer_rs2pw_250                  62 10.0    0.023    0.027    4.776    6.648
- mp_sendrecv_dv                     484 11.0    4.765    6.640    4.765    6.640
- mp_alltoall_d11v                  3254 11.0    4.672    6.438    4.672    6.438
- density_rs2pw                       60  8.0    0.003    0.003    4.590    6.291
- qs_scf_new_mos_kp                   29  6.0    0.002    0.002    5.725    5.754
- do_general_diag_kp                  29  7.0    0.012    0.013    5.724    5.752
- rs_gather_matrices                  60 10.9    0.058    0.159    3.897    5.437
- cp_cfm_geeig                      1856  8.0    0.013    0.014    2.697    2.902
- mp_sum_d                           823  4.9    1.234    2.091    1.234    2.091
- cp_cfm_heevd                      1856  9.0    0.002    0.003    1.695    1.712
- cp_cfm_heevd_base                 1856 10.0    1.693    1.709    1.693    1.709
- scf_post_calculation_gpw             1  4.0    0.000    0.000    1.649    1.649
- write_available_results              1  5.0    0.000    0.000    1.648    1.648
- write_mo_dependent_results           1  6.0    0.000    0.001    1.604    1.604
- write_trexio                         1  7.0    0.007    0.017    1.565    1.569
- prepare_trexio_kpoint_grid           1  8.0    0.017    0.019    1.545    1.545
- build_core_hamiltonian_matrix_       1  3.0    0.004    0.004    0.649    1.464
- calculate_ecore_overlap              2  4.0    0.000    0.000    0.819    1.360
- kpoint_density_transform            30  7.9    0.015    0.037    1.329    1.357
+ CP2K                                 1  1.0    0.015    0.019   96.700   96.700
+ qs_forces                            1  2.0    0.001    0.001   96.161   96.162
+ qs_energies                          1  3.0    0.007    0.007   93.069   93.069
+ scf_env_do_scf                       1  4.0    0.000    0.000   89.088   89.088
+ scf_env_do_scf_inner_loop           29  5.0    0.034    0.039   89.088   89.088
+ rebuild_ks_matrix                   30  6.9    0.000    0.000   42.771   42.790
+ qs_ks_build_kohn_sham_matrix        30  7.9    0.062    0.067   42.771   42.789
+ qs_ks_update_qs_env                 29  6.0    0.001    0.001   41.876   41.893
+ sum_up_and_integrate                30  8.9    0.002    0.002   40.399   40.447
+ integrate_v_rspace                  60  9.9    0.004    0.005   40.389   40.439
+ qs_rho_update_rho_low               30  6.0    0.001    0.001   40.097   40.168
+ calculate_rho_elec                  60  7.0    0.011    0.011   40.097   40.167
+ grid_collocate_task_list            60  8.0   35.120   36.199   35.120   36.199
+ grid_integrate_task_list            60 10.9   35.464   35.677   35.464   35.677
+ qs_scf_new_mos_kp                   29  6.0    0.002    0.002    7.428    7.448
+ do_general_diag_kp                  29  7.0    0.019    0.022    7.426    7.447
+ mp_alltoall_d11v                  3254 11.9    5.225    5.885    5.225    5.885
+ transfer_rs2pw                     242  9.0    0.004    0.005    4.520    5.808
+ mp_sendrecv_dv                     242 11.0    4.471    5.779    4.471    5.779
+ transfer_rs2pw_250                  62 10.0    0.030    0.045    4.487    5.770
+ density_rs2pw                       60  8.0    0.003    0.004    4.567    5.640
+ rs_gather_matrices                  60 10.9    0.117    0.174    4.527    4.684
+ cp_cfm_geeig                      1856  8.0    0.019    0.020    3.102    3.751
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 32
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-28 00:45:58.661
- ***** ** ***  *** **   PROGRAM RAN ON                                  n2login3
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-28 11:50:27.741
+ ***** ** ***  *** **   PROGRAM RAN ON                                  n2login1
  **    ****   ******    PROGRAM RAN BY                                  eprop2d1
- ***** **    ** ** **   PROGRAM PROCESS ID                                324127
+ ***** **    ** ** **   PROGRAM PROCESS ID                               2134437
   **** **  *******  **  PROGRAM STOPPED IN /scratch/hpc-prf-dyncrys/eprop2d1_Jan
                                            /30_cp2k_magnetic_scf/0405_trexio_ful
-                                           l_kpoint_mesh/cases/edge_final/NiO_MU
-                                           LLIKEN_one_group
+                                           l_kpoint_mesh/cases/st10/NiO_MULLIKEN
+                                           /one_group/fix
