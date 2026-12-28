@@ -33,3 +33,5 @@ Inputs, outputs and scripts for a CP2K pull request that corrects three errors o
 | `centered_*`, `macdonald_*` | mesh with `GAMMA_CENTERED T`; shifted MacDonald mesh |
 | `general`, `gamma`, `real` | list of k-points (`SCHEME GENERAL`), `SCHEME GAMMA`, real wavefunctions |
 | `no_keyword` | without `FULL_KPOINT_GRID` |
+
+- `real_wavefunctions`: H3 and NiO (DFT+U with `LOWDIN`) with an atom outside the unit cell, `WAVEFUNCTIONS REAL` compared with `COMPLEX`. Before the correction (`REAL/before`), the projectors on the orbitals differ by up to 1.5 (H3) and 1.7 (NiO), after it (`REAL/after`) by less than 1E-11.
